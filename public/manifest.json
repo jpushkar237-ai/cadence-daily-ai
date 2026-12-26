@@ -1,0 +1,18 @@
+{
+  "name": "Cadence — AI Daily Routine & Alarms",
+  "short_name": "Cadence",
+  "description": "Personal daily routine planner powered by AI with smart phone-ready alarms, notifications, and calendar sync.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F7F5F0",
+  "theme_color": "#F7F5F0",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
