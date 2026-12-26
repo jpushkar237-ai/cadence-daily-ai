@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Bell, CheckCircle2, Clock, Settings } from 'lucide-react';
+import { Bell, CheckCircle2, Clock, Moon, Settings, Sun } from 'lucide-react';
 import { ActiveAlarmOverlay } from './components/ActiveAlarmOverlay';
 import { AlarmPermissionPanel } from './components/AlarmPermissionPanel';
 import { BlockEditorModal } from './components/BlockEditorModal';
@@ -40,6 +40,7 @@ const STORAGE_KEYS = {
   plan: 'cadence_plan_v1',
   settings: 'cadence_settings_v1',
   sound: 'cadence_sound_v1',
+  theme: 'cadence_theme_v1',
 };
 
 const DEFAULT_SETTINGS: AppSettings = {
@@ -66,6 +67,9 @@ export default function App() {
     ({ ...DEFAULT_SETTINGS, ...loadJSON(STORAGE_KEYS.settings, DEFAULT_SETTINGS) })
   );
   const [view, setView] = useState<'onboarding' | 'dashboard'>(() => (loadJSON(STORAGE_KEYS.plan, null) ? 'dashboard' : 'onboarding'));
+  const [theme, setTheme] = useState<'light' | 'dark'>(() =>
+    loadJSON<'light' | 'dark'>(STORAGE_KEYS.theme, 'light')
+  );
 
   const [permissions, setPermissions] = useState<AlarmPermissions>(() => ({
     notifications: getNotificationPermissionState(),
@@ -126,6 +130,17 @@ export default function App() {
       // ignore
     }
   }, [settings]);
+
+  useEffect(() => {
+    document.documentElement.setAttribute('data-theme', theme);
+    const metaTheme = document.querySelector('meta[name="theme-color"]');
+    if (metaTheme) metaTheme.setAttribute('content', theme === 'dark' ? '#11100F' : '#F6F3ED');
+    try {
+      localStorage.setItem(STORAGE_KEYS.theme, JSON.stringify(theme));
+    } catch {
+      // ignore
+    }
+  }, [theme]);
 
   useEffect(() => {
     try {
@@ -401,6 +416,12 @@ export default function App() {
 
   return (
     <div className="app-shell">
+      <div className="ambient-bg" aria-hidden="true">
+        <div className="ambient-orb ambient-orb-1" />
+        <div className="ambient-orb ambient-orb-2" />
+        <div className="ambient-orb ambient-orb-3" />
+      </div>
+
       <header className="topbar">
         <div className="container topbar-inner">
           <button
@@ -413,7 +434,7 @@ export default function App() {
                 <circle cx="12" cy="12" r="9" stroke="#F7F5F0" strokeWidth="2.2" opacity="0.28" />
                 <path
                   d="M12 3a9 9 0 1 1-7.8 13.5"
-                  stroke="#D96B43"
+                  stroke="#E07549"
                   strokeWidth="2.4"
                   strokeLinecap="round"
                 />
@@ -425,7 +446,8 @@ export default function App() {
 
           <div className="topbar-center">
             <div className="live-clock-pill tabular">
-              <Clock size={14} color="var(--ink-muted)" />
+              <span className="live-pulse" aria-hidden="true" />
+              <Clock size={13} color="var(--ink-muted)" />
               <span>{getGreeting(now)}</span>
               <span style={{ color: 'var(--ink-muted)' }}>·</span>
               <span>{formatDisplayTime(currentHHMM, settings.clockFormat)}</span>
@@ -442,6 +464,15 @@ export default function App() {
           </div>
 
           <div className="topbar-actions">
+            <button
+              type="button"
+              className="icon-btn"
+              onClick={() => setTheme((t) => (t === 'light' ? 'dark' : 'light'))}
+              aria-label={theme === 'light' ? 'Switch to dark mode' : 'Switch to light mode'}
+              title={theme === 'light' ? 'Dusk dark mode' : 'Daylight mode'}
+            >
+              {theme === 'light' ? <Moon size={16} /> : <Sun size={16} />}
+            </button>
             <button
               type="button"
               className="icon-btn"

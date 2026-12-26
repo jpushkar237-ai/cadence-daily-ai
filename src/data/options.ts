@@ -10,33 +10,33 @@ export interface CategoryMeta {
 export const CATEGORY_META: Record<BlockCategory, CategoryMeta> = {
   physical: {
     label: 'Physical',
-    color: '#C2562F',
-    bg: '#FBF0EB',
-    border: '#F0D3C6',
+    color: 'var(--physical)',
+    bg: 'var(--physical-bg)',
+    border: 'rgba(212, 93, 49, 0.25)',
   },
   mental: {
     label: 'Mental',
-    color: '#17616A',
-    bg: '#E9F4F5',
-    border: '#C2DFE2',
+    color: 'var(--mental)',
+    bg: 'var(--mental-bg)',
+    border: 'rgba(21, 112, 123, 0.25)',
   },
   work: {
     label: 'Deep Work',
-    color: '#304E82',
-    bg: '#ECF1F9',
-    border: '#C8D5EB',
+    color: 'var(--work)',
+    bg: 'var(--work-bg)',
+    border: 'rgba(51, 85, 145, 0.25)',
   },
   nutrition: {
     label: 'Fuel & Basics',
-    color: '#9A671A',
-    bg: '#FBF4E7',
-    border: '#EBD9B7',
+    color: 'var(--nutrition)',
+    bg: 'var(--nutrition-bg)',
+    border: 'rgba(176, 115, 20, 0.25)',
   },
   recovery: {
     label: 'Recovery',
-    color: '#5D4C87',
-    bg: '#F2EFF8',
-    border: '#D7CEE9',
+    color: 'var(--recovery)',
+    bg: 'var(--recovery-bg)',
+    border: 'rgba(104, 80, 155, 0.25)',
   },
 };
 

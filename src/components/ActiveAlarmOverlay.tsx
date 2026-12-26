@@ -23,11 +23,16 @@ export function ActiveAlarmOverlay({
   return (
     <div className="alarm-overlay" role="alertdialog" aria-modal="true" aria-labelledby="alarm-ring-heading">
       <div className="alarm-ring-card">
-        <div className="pulse-bell" style={{ background: meta.bg, color: meta.color }}>
-          <BellRing size={38} />
+        <div className="radar-wrap" style={{ color: meta.color }}>
+          <span className="radar-ring r1" />
+          <span className="radar-ring r2" />
+          <span className="radar-ring r3" />
+          <div className="pulse-bell" style={{ background: meta.bg, color: meta.color }}>
+            <BellRing size={38} />
+          </div>
         </div>
 
-        <div className="badge badge-muted" style={{ marginBottom: 10 }}>
+        <div className="badge badge-muted" style={{ marginBottom: 12 }}>
           {alarm.isTest ? 'Test Alarm' : alarm.leadMinutes > 0 ? `Starts in ${alarm.leadMinutes} min` : 'Starting now'}
           {' · '}
           {meta.label}
